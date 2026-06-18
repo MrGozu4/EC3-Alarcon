@@ -1,17 +1,20 @@
 carrito = []
 
 def mostrar_menu():
-    print("\n--- SISTEMA DE VENTAS ---")
+    print("\n=========================")
+    print("    SISTEMA DE VENTAS    ")
+    print("=========================")
     print("1. Agregar Producto")
     print("2. Ver Carrito")
     print("3. Calcular Total")
     print("4. Salir")
+    print("=========================")
 
 def agregar_producto():
     nombre = input("Nombre del producto: ")
     precio = float(input("Precio del producto: "))
     carrito.append({"nombre": nombre, "precio": precio})
-    print(f"¡{nombre} agregado al carrito!")
+    print(f"{nombre} agregado al carrito con exito!")
 
 def ver_carrito():
     if not carrito:
@@ -26,7 +29,9 @@ def calcular_total():
         print("El carrito esta vacio. El total es S/. 0.0")
     else:
         total = sum(producto['precio'] for producto in carrito)
-        print(f"\nTotal a pagar: S/. {total}")
+        print(f"\n=========================")
+        print(f" Total a pagar: S/. {total}")
+        print(f"=========================")
 
 def main():
     while True:
@@ -42,7 +47,7 @@ def main():
             print("Saliendo del sistema...")
             break
         else:
-            print("Opcion no valida por el momento.")
+            print("Opcion no valida. Intente de nuevo.")
 
 if __name__ == "__main__":
     main()
