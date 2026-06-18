@@ -21,6 +21,13 @@ def ver_carrito():
         for i, producto in enumerate(carrito, 1):
             print(f"{i}. {producto['nombre']} - S/. {producto['precio']}")
 
+def calcular_total():
+    if not carrito:
+        print("El carrito esta vacio. El total es S/. 0.0")
+    else:
+        total = sum(producto['precio'] for producto in carrito)
+        print(f"\nTotal a pagar: S/. {total}")
+
 def main():
     while True:
         mostrar_menu()
@@ -29,6 +36,8 @@ def main():
             agregar_producto()
         elif opcion == "2":
             ver_carrito()
+        elif opcion == "3":
+            calcular_total()
         elif opcion == "4":
             print("Saliendo del sistema...")
             break
