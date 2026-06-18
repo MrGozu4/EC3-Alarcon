@@ -11,7 +11,15 @@ def agregar_producto():
     nombre = input("Nombre del producto: ")
     precio = float(input("Precio del producto: "))
     carrito.append({"nombre": nombre, "precio": precio})
-    print(f"{nombre} agregado al carrito")
+    print(f"¡{nombre} agregado al carrito!")
+
+def ver_carrito():
+    if not carrito:
+        print("El carrito esta vacio.")
+    else:
+        print("\n--- PRODUCTOS EN EL CARRITO ---")
+        for i, producto in enumerate(carrito, 1):
+            print(f"{i}. {producto['nombre']} - S/. {producto['precio']}")
 
 def main():
     while True:
@@ -19,6 +27,8 @@ def main():
         opcion = input("Seleccione una opcion: ")
         if opcion == "1":
             agregar_producto()
+        elif opcion == "2":
+            ver_carrito()
         elif opcion == "4":
             print("Saliendo del sistema...")
             break
